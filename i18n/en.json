@@ -1,0 +1,13 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),",
+  ".ddev.site, or with `--runtime docker|podman|kubernetes|lando|docksal`",
+  "\"` runs Artisan in it,",
+  "` and `--up` put it in and out of maintenance mode,",
+  "` says what the app is; `--run \"",
+  "` sets up webship-js with the Laravel step pack; `--run` runs the suite.",
+  "`--update` updates its packages, `--down --secret",
+  "`bash cmd-laravel-project.sh",
+  "`bash cmd-tools-laravel-artisan.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project: on DDEV by default, at https://"
+]

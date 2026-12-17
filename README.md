@@ -1,5 +1,9 @@
 # @webship.co/workspace-laravel
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-laravel) · [GitHub](https://github.com/webship/workspace-laravel) · [Issues](https://github.com/webship/workspace-laravel/issues) · [Releases](https://github.com/webship/workspace-laravel/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/laravel) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Laravel for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 makes a real Laravel app in a container with the official installer and an official starter kit
 (Livewire, React or Vue), an Artisan tool for the apps it built, the default accounts, the
@@ -13,7 +17,7 @@ unchanged.
 
 It is made from the reference platform plugin, `@webship.co/workspace-wordpress`.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -22,6 +26,8 @@ bash core/scripts/plugins.sh --activate laravel --with-needs                    
 bash core/scripts/plugins.sh --install laravel                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure laravel                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require laravel --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -75,6 +81,17 @@ Everything the builder runs for an app runs in the app's own container, through 
 
 The `workspacePlugin` block in `package.json` is the manifest the installer reads.
 
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Laravel (the build makes them with its own tools).
+
+| User | Role in Laravel | What they can do |
+| --- | --- | --- |
+| `member` | verified email | Dashboard, settings |
+| `unverified` | unverified email | Kept on the verification notice |
+
+Roles as Laravel documents them: https://laravel.com/docs/starter-kits
+
 ## The commands
 
 Run them from a sites folder. `--help` is safe on both.
@@ -102,7 +119,6 @@ Node.js of the workspace (24), makes the app with the official installer in the 
 (`laravel new --livewire`, `--react` or `--vue`), the way the DDEV quickstart for Laravel does, and
 leaves the database settings to the container tool (it writes them into `.env`): it writes none.
 A project of the same name is deleted first.
-
 
 ### Runtimes
 
